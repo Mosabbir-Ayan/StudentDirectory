@@ -1,12 +1,12 @@
-
 import {
     Alert,
+    Linking,
     Platform,
     Pressable,
     StyleSheet,
     Text,
     TextInput,
-    View,
+    View
 } from "react-native";
 
 import { useEffect, useState } from "react";
@@ -31,7 +31,6 @@ export default function StudentDetail({ student }: StudentDetailProps) {
     const [bioDraft, setBioDraft] = useState("");
     const [isSaving, setIsSaving] = useState(false);
 
-    // Refresh student details from server
     useEffect(() => {
         let cancelled = false;
 
@@ -63,7 +62,6 @@ export default function StudentDetail({ student }: StudentDetailProps) {
         };
     }, [student.id, dispatch]);
 
-    // Edit student bio
     const startEditing = () => {
         setBioDraft(student.bio);
         setIsEditing(true);
@@ -73,7 +71,6 @@ export default function StudentDetail({ student }: StudentDetailProps) {
         setIsEditing(false);
     };
 
-    // Save updated bio to server
     const saveBio = async () => {
         setIsSaving(true);
 
@@ -100,7 +97,6 @@ export default function StudentDetail({ student }: StudentDetailProps) {
         }
     };
 
-    // Delete student from server first
     const removeStudent = async () => {
         try {
             await api.delete(`/students/${student.id}`);
@@ -118,7 +114,6 @@ export default function StudentDetail({ student }: StudentDetailProps) {
         }
     };
 
-    // Ask for confirmation before deleting
     const handleRemove = () => {
         const message = `Remove ${student.name} from the directory?`;
 
@@ -142,17 +137,59 @@ export default function StudentDetail({ student }: StudentDetailProps) {
         ]);
     };
 
+    const openInMaps = async () => {
+        if (
+            typeof student.latitude !== "number" ||
+            typeof student.longitude !== "number"
+        ) {
+            return;
+        }
+
+        const url = `https://www.google.com/maps/search/?api=1&query=${student.latitude},${student.longitude}`;
+
+        try {
+            await Linking.openURL(url);
+        } catch {
+            showAlert("Error", "Could not open Maps.");
+        }
+    };
+
+    const hasCoordinates =
+        typeof student.latitude === "number" &&
+        typeof student.longitude === "number";
+
     return (
         <View style={styles.card}>
 
-            {/* Header row: name + department */}
             <Text style={styles.name}>{student.name}</Text>
-            <Text style={styles.department}>{student.department}</Text>
-            <Text style={styles.idBadge}>ID: {student.studentId}</Text>
+
+            <Text style={styles.department}>
+                {student.department}
+            </Text>
+
+            {student.location ? (
+                <Text style={styles.location}>
+                    📍 {student.location}
+                </Text>
+            ) : null}
+
+            <Text style={styles.idBadge}>
+                ID: {student.studentId}
+            </Text>
+
+            {hasCoordinates && (
+                <Pressable
+                    style={styles.mapsButton}
+                    onPress={openInMaps}
+                >
+                    <Text style={styles.mapsButtonText}>
+                        Open in Maps
+                    </Text>
+                </Pressable>
+            )}
 
             <View style={styles.divider} />
 
-            {/* Refresh status */}
             {isRefreshing && (
                 <Text style={styles.statusText}>
                     Refreshing from server...
@@ -165,19 +202,23 @@ export default function StudentDetail({ student }: StudentDetailProps) {
                 </Text>
             )}
 
-            {/* Bio */}
             <View style={styles.labelRow}>
-                <Text style={styles.sectionLabel}>About</Text>
+                <Text style={styles.sectionLabel}>
+                    About
+                </Text>
 
                 {!isEditing && (
                     <Pressable onPress={startEditing}>
-                        <Text style={styles.editLink}>Edit Bio</Text>
+                        <Text style={styles.editLink}>
+                            Edit Bio
+                        </Text>
                     </Pressable>
                 )}
             </View>
 
             {isEditing ? (
                 <View style={styles.editBox}>
+
                     <TextInput
                         style={styles.bioInput}
                         value={bioDraft}
@@ -189,6 +230,7 @@ export default function StudentDetail({ student }: StudentDetailProps) {
                     />
 
                     <View style={styles.editActions}>
+
                         <Pressable
                             style={styles.cancelButton}
                             onPress={cancelEditing}
@@ -212,24 +254,29 @@ export default function StudentDetail({ student }: StudentDetailProps) {
                                 {isSaving ? "Saving..." : "Save"}
                             </Text>
                         </Pressable>
+
                     </View>
                 </View>
             ) : (
-                <Text style={styles.bio}>{student.bio}</Text>
+                <Text style={styles.bio}>
+                    {student.bio}
+                </Text>
             )}
 
-            {/* Skills */}
-            <Text style={styles.sectionLabel}>Skills</Text>
+            <Text style={styles.sectionLabel}>
+                Skills
+            </Text>
 
             <View style={styles.skillsRow}>
                 {student.skills.map((skill, index) => (
                     <View key={index} style={styles.skillBadge}>
-                        <Text style={styles.skillText}>{skill}</Text>
+                        <Text style={styles.skillText}>
+                            {skill}
+                        </Text>
                     </View>
                 ))}
             </View>
 
-            {/* Remove student */}
             <Pressable
                 style={styles.removeButton}
                 onPress={handleRemove}
@@ -243,7 +290,6 @@ export default function StudentDetail({ student }: StudentDetailProps) {
     );
 }
 
-// Styles
 const styles = StyleSheet.create({
 
     card: {
@@ -271,6 +317,13 @@ const styles = StyleSheet.create({
         marginBottom: 6,
     },
 
+    location: {
+        fontSize: 13,
+        color: "#64748B",
+        marginTop: 4,
+        marginBottom: 8,
+    },
+
     idBadge: {
         fontSize: 11,
         color: "#0D9488",
@@ -281,6 +334,21 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         overflow: "hidden",
         marginBottom: 14,
+    },
+
+    mapsButton: {
+        backgroundColor: "#E1F5EE",
+        paddingVertical: 10,
+        paddingHorizontal: 14,
+        borderRadius: 8,
+        alignSelf: "flex-start",
+        marginBottom: 14,
+    },
+
+    mapsButtonText: {
+        color: "#0D9488",
+        fontSize: 13,
+        fontWeight: "700",
     },
 
     divider: {
