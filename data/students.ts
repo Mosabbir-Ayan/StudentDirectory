@@ -1,5 +1,3 @@
-// data/students.ts
-
 export interface Student {
     id: string;
     name: string;
@@ -8,7 +6,9 @@ export interface Student {
     bio: string;
     skills: string[];
     avatarUrl: string;
-    location?: string; 
+    location?: string;
+    latitude?: number | null;
+    longitude?: number | null;
 }
 
 export const STUDENTS: Student[] = [
@@ -66,7 +66,7 @@ export const STUDENTS: Student[] = [
         skills: ["AWS", "Docker", "Linux"],
         avatarUrl: "https://i.pravatar.cc/150?img=9",
     },
-	{
+    {
         id: "7",
         name: "Kamal Hossain",
         studentId: "22-55555-7",
@@ -75,31 +75,31 @@ export const STUDENTS: Student[] = [
         skills: ["JavaScript", "React", "Node.js"],
         avatarUrl: "https://i.pravatar.cc/150?img=10",
     },
-	{
-		id: "8",
-		name: "Farhana Sultana",
-		studentId: "22-66666-8",
-		department: "Computer Science",
-		bio: "Data scientist with a love for extracting insights from complex datasets.",
-		skills: ["Python", "R", "Machine Learning"],
-		avatarUrl: "https://i.pravatar.cc/150?img=11",
-	},
-	{
-		id: "9",
-		name: "Jahid Hasan",
-		studentId: "22-77777-9",
-		department: "Software Engineering",
-		bio: "Mobile app developer who enjoys creating intuitive user experiences.",
-		skills: ["Flutter", "Dart", "Firebase"],
-		avatarUrl: "https://i.pravatar.cc/150?img=12",
-	},
-	{
-		id: "10",
-		name: "Shamima Akter",
-		studentId: "22-88888-10",
-		department: "Computer Science",
-		bio: "Cybersecurity enthusiast with a focus on ethical hacking and penetration testing.",
-		skills: ["Kali Linux", "Wireshark", "Python"],
-		avatarUrl: "https://i.pravatar.cc/150?img=13",
-	},
+    {
+        id: "8",
+        name: "Farhana Sultana",
+        studentId: "22-66666-8",
+        department: "Computer Science",
+        bio: "Data scientist with a love for extracting insights from complex datasets.",
+        skills: ["Python", "R", "Machine Learning"],
+        avatarUrl: "https://i.pravatar.cc/150?img=11",
+    },
+    {
+        id: "9",
+        name: "Jahid Hasan",
+        studentId: "22-77777-9",
+        department: "Software Engineering",
+        bio: "Mobile app developer who enjoys creating intuitive user experiences.",
+        skills: ["Flutter", "Dart", "Firebase"],
+        avatarUrl: "https://i.pravatar.cc/150?img=12",
+    },
+    {
+        id: "10",
+        name: "Shamima Akter",
+        studentId: "22-88888-10",
+        department: "Computer Science",
+        bio: "Cybersecurity enthusiast with a focus on ethical hacking and penetration testing.",
+        skills: ["Kali Linux", "Wireshark", "Python"],
+        avatarUrl: "https://i.pravatar.cc/150?img=13",
+    },
 ];

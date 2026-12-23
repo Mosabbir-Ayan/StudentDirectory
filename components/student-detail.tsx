@@ -162,29 +162,17 @@ export default function StudentDetail({ student }: StudentDetailProps) {
         <View style={styles.card}>
 
             <Text style={styles.name}>{student.name}</Text>
-
-            <Text style={styles.department}>
-                {student.department}
-            </Text>
+            <Text style={styles.department}>{student.department}</Text>
 
             {student.location ? (
-                <Text style={styles.location}>
-                    📍 {student.location}
-                </Text>
+                <Text style={styles.location}>📍 {student.location}</Text>
             ) : null}
 
-            <Text style={styles.idBadge}>
-                ID: {student.studentId}
-            </Text>
+            <Text style={styles.idBadge}>ID: {student.studentId}</Text>
 
             {hasCoordinates && (
-                <Pressable
-                    style={styles.mapsButton}
-                    onPress={openInMaps}
-                >
-                    <Text style={styles.mapsButtonText}>
-                        Open in Maps
-                    </Text>
+                <Pressable style={styles.mapsButton} onPress={openInMaps}>
+                    <Text style={styles.mapsButtonText}>Open in Maps</Text>
                 </Pressable>
             )}
 
@@ -203,22 +191,17 @@ export default function StudentDetail({ student }: StudentDetailProps) {
             )}
 
             <View style={styles.labelRow}>
-                <Text style={styles.sectionLabel}>
-                    About
-                </Text>
+                <Text style={styles.sectionLabel}>About</Text>
 
                 {!isEditing && (
                     <Pressable onPress={startEditing}>
-                        <Text style={styles.editLink}>
-                            Edit Bio
-                        </Text>
+                        <Text style={styles.editLink}>Edit Bio</Text>
                     </Pressable>
                 )}
             </View>
 
             {isEditing ? (
                 <View style={styles.editBox}>
-
                     <TextInput
                         style={styles.bioInput}
                         value={bioDraft}
@@ -230,7 +213,6 @@ export default function StudentDetail({ student }: StudentDetailProps) {
                     />
 
                     <View style={styles.editActions}>
-
                         <Pressable
                             style={styles.cancelButton}
                             onPress={cancelEditing}
@@ -254,25 +236,18 @@ export default function StudentDetail({ student }: StudentDetailProps) {
                                 {isSaving ? "Saving..." : "Save"}
                             </Text>
                         </Pressable>
-
                     </View>
                 </View>
             ) : (
-                <Text style={styles.bio}>
-                    {student.bio}
-                </Text>
+                <Text style={styles.bio}>{student.bio}</Text>
             )}
 
-            <Text style={styles.sectionLabel}>
-                Skills
-            </Text>
+            <Text style={styles.sectionLabel}>Skills</Text>
 
             <View style={styles.skillsRow}>
                 {student.skills.map((skill, index) => (
                     <View key={index} style={styles.skillBadge}>
-                        <Text style={styles.skillText}>
-                            {skill}
-                        </Text>
+                        <Text style={styles.skillText}>{skill}</Text>
                     </View>
                 ))}
             </View>
@@ -324,18 +299,6 @@ const styles = StyleSheet.create({
         marginBottom: 8,
     },
 
-    idBadge: {
-        fontSize: 11,
-        color: "#0D9488",
-        backgroundColor: "#E1F5EE",
-        alignSelf: "flex-start",
-        paddingHorizontal: 10,
-        paddingVertical: 3,
-        borderRadius: 20,
-        overflow: "hidden",
-        marginBottom: 14,
-    },
-
     mapsButton: {
         backgroundColor: "#E1F5EE",
         paddingVertical: 10,
@@ -349,6 +312,18 @@ const styles = StyleSheet.create({
         color: "#0D9488",
         fontSize: 13,
         fontWeight: "700",
+    },
+
+    idBadge: {
+        fontSize: 11,
+        color: "#0D9488",
+        backgroundColor: "#E1F5EE",
+        alignSelf: "flex-start",
+        paddingHorizontal: 10,
+        paddingVertical: 3,
+        borderRadius: 20,
+        overflow: "hidden",
+        marginBottom: 14,
     },
 
     divider: {
